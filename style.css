@@ -148,33 +148,19 @@ figure:last-child:has(figcaption) {
   }
 }
 
-/* On wider screens the homepage uses the full width: a narrow column for the
-   name, then five equal ones. One small image rests in the lower right corner,
-   as wide as the last column, and follows the title under the pointer. */
+/* On wider screens: five equal columns, one for each thing. Homepage: name,
+   Forthcoming, Current, Selected Exhibitions, image. The image rests at the
+   foot of its column and follows the title under the pointer. */
 @media screen and (min-width: 1200px) {
   .index {
     display: grid;
-    grid-template-columns: 120px repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     column-gap: 15px;
     max-width: none;
   }
 
-  .information {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-
-  .exhibitions,
   .statement {
     grid-column: span 2;
-  }
-
-  .exhibitions > div {
-    columns: 2;
-    column-gap: 15px;
-  }
-
-  .exhibitions p {
-    break-inside: avoid;
   }
 
   .entry {
@@ -185,7 +171,7 @@ figure:last-child:has(figcaption) {
     position: fixed;
     right: 15px;
     bottom: 15px;
-    width: calc(20% - 45px);
+    width: calc(20% - 18px);
     height: 40vh;
     object-position: right bottom;
     visibility: hidden;
