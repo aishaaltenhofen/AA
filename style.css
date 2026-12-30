@@ -1,6 +1,6 @@
 /* One size of type, one margin (15px), one line (19px).
    Distances: 15px between images, 8px image to caption, 45px between blocks.
-   Links are underlined. */
+   Headings are underlined; whatever can be clicked turns grey. */
 
 * {
   box-sizing: border-box;
@@ -26,14 +26,6 @@ a {
   text-decoration: none;
 }
 
-.index a em,
-.header-info a:not(.close-link),
-.project-nav a {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-}
-
 a:hover,
 a:focus-visible {
   color: grey;
@@ -53,23 +45,28 @@ img {
 
 .index h1,
 .index h2 {
-  margin: 0;
+  margin: 0 0 19px;
   font-size: inherit;
   font-weight: normal;
 }
 
-.index h2 {
-  font-weight: bold;
+.index h1 {
+  margin: 0;
 }
 
-/* One blank line between all entries, also across categories.
-   A larger pause only after the name and before the publications. */
-.intro {
+.index h2 {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.index header {
   margin-bottom: 38px;
 }
 
-.texts {
-  margin-top: 57px;
+/* On phones and tablets everything is one list. */
+.index {
+  max-width: 480px;
 }
 
 .entry {
@@ -127,18 +124,6 @@ figure:last-child:has(figcaption) {
 }
 
 @media screen and (min-width: 769px) {
-  /* category in the first column, its entries in the second and third,
-     the image in the fourth */
-  .group {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    column-gap: 15px;
-  }
-
-  .group > :last-child {
-    grid-column: 2 / span 2;
-  }
-
   .main-content .gallery {
     display: grid;
     grid-template-columns: min(60%, 900px) minmax(0, 560px);
@@ -158,21 +143,45 @@ figure:last-child:has(figcaption) {
   }
 }
 
-/* With a mouse, one image rests beside the list, at mid-height, and
-   follows the title under the pointer. Without one, each image stays beside its title. */
-@media screen and (min-width: 769px) and (hover: hover) {
+/* On wider screens the homepage uses the full width: five columns, one blank
+   line between all entries. One image rests in the lower part of the second
+   column and follows the title under the pointer. */
+@media screen and (min-width: 1100px) {
+  .index {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    column-gap: 15px;
+    max-width: none;
+  }
+
+  .past {
+    grid-column: span 2;
+  }
+
+  .past > div {
+    columns: 2;
+    column-gap: 15px;
+  }
+
+  .past p {
+    break-inside: avoid;
+  }
+
+  .statement {
+    grid-column: span 2;
+  }
+
   .entry {
     display: block;
   }
 
   .entry img {
     position: fixed;
-    top: 50%;
-    right: 15px;
-    width: calc(25% - 19px);
-    height: 50vh;
-    transform: translateY(-50%);
-    object-position: left center;
+    bottom: 15px;
+    left: calc(20% + 12px);
+    width: calc(20% - 18px);
+    height: 40vh;
+    object-position: left bottom;
     visibility: hidden;
     pointer-events: none;
   }
@@ -185,16 +194,5 @@ figure:last-child:has(figcaption) {
 
   .index:has(.entry:hover, .entry:focus-visible) .entry.current:not(:hover, :focus-visible) img {
     visibility: hidden;
-  }
-}
-
-/* Wide enough for the entries to fit one column: the image moves next to them. */
-@media screen and (min-width: 1100px) {
-  .group > :last-child {
-    grid-column: 2;
-  }
-
-  .entry img {
-    right: calc(25% + 11px);
   }
 }
