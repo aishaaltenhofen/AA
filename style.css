@@ -115,6 +115,11 @@ figure:not(:has(figcaption)) + .exhibitiontext {
   margin-top: -5px;
 }
 
+.project-nav a {
+  display: inline-block;
+  padding: 10px 15px 10px 0;
+}
+
 .project-nav {
   margin: 45px 0 30px;
 }
