@@ -27,7 +27,6 @@ a {
 }
 
 .index a em,
-.index a.text,
 .header-info a:not(.close-link),
 .project-nav a {
   text-decoration: underline;
@@ -54,7 +53,7 @@ img {
 
 .index h1,
 .index h2 {
-  margin: 0 0 19px;
+  margin: 0;
   font-size: inherit;
   font-weight: normal;
 }
@@ -63,12 +62,14 @@ img {
   font-weight: bold;
 }
 
-.index header h1 {
-  margin: 0;
+/* One blank line between all entries, also across categories.
+   A larger pause only after the name and before the publications. */
+.intro {
+  margin-bottom: 38px;
 }
 
-.group {
-  margin-bottom: 26px;
+.texts {
+  margin-top: 57px;
 }
 
 .entry {
@@ -157,8 +158,8 @@ figure:last-child:has(figcaption) {
   }
 }
 
-/* With a mouse, one image rests in the lower right corner and follows the
-   title under the pointer. Without one, each image stays beside its title. */
+/* With a mouse, one image rests beside the list, at mid-height, and
+   follows the title under the pointer. Without one, each image stays beside its title. */
 @media screen and (min-width: 769px) and (hover: hover) {
   .entry {
     display: block;
@@ -166,11 +167,12 @@ figure:last-child:has(figcaption) {
 
   .entry img {
     position: fixed;
+    top: 50%;
     right: 15px;
-    bottom: 15px;
     width: calc(25% - 19px);
-    height: 40vh;
-    object-position: right bottom;
+    height: 50vh;
+    transform: translateY(-50%);
+    object-position: left center;
     visibility: hidden;
     pointer-events: none;
   }
@@ -183,5 +185,16 @@ figure:last-child:has(figcaption) {
 
   .index:has(.entry:hover, .entry:focus-visible) .entry.current:not(:hover, :focus-visible) img {
     visibility: hidden;
+  }
+}
+
+/* Wide enough for the entries to fit one column: the image moves next to them. */
+@media screen and (min-width: 1100px) {
+  .group > :last-child {
+    grid-column: 2;
+  }
+
+  .entry img {
+    right: calc(25% + 11px);
   }
 }
