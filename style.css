@@ -52,24 +52,23 @@ img {
   margin: 0 0 19px;
 }
 
+.index h1,
 .index h2 {
   margin: 0 0 19px;
   font-size: inherit;
+  font-weight: normal;
+}
+
+.index h2 {
   font-weight: bold;
 }
 
-.index h2:not(:first-child) {
-  margin-top: 45px;
-}
-
-.about {
-  margin-bottom: 45px;
-}
-
-.about h1 {
+.index header h1 {
   margin: 0;
-  font-size: inherit;
-  font-weight: normal;
+}
+
+.group {
+  margin-bottom: 26px;
 }
 
 .entry {
@@ -85,10 +84,6 @@ img {
   height: 76px;
   object-fit: contain;
   object-position: right top;
-}
-
-.writing {
-  margin-top: 45px;
 }
 
 /* Project pages */
@@ -131,20 +126,16 @@ figure:last-child:has(figcaption) {
 }
 
 @media screen and (min-width: 769px) {
-  .index {
+  /* category in the first column, its entries in the second and third,
+     the image in the fourth */
+  .group {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     column-gap: 15px;
   }
 
-  .about {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: subgrid;
-  }
-
-  .writing {
-    margin-top: 0;
+  .group > :last-child {
+    grid-column: 2 / span 2;
   }
 
   .main-content .gallery {
