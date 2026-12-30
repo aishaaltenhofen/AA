@@ -159,23 +159,8 @@ figure:last-child:has(figcaption) {
     max-width: none;
   }
 
-  /* Information: facts in the first column, the text on its own beside them */
-  .information {
-    grid-template-rows: auto 1fr;
-  }
-
-  .information header {
-    margin-bottom: 19px;
-  }
-
   .statement {
-    grid-column: 2 / span 2;
-    grid-row: 1 / span 2;
-  }
-
-  .education {
-    grid-column: 1;
-    grid-row: 2;
+    grid-column: span 2;
   }
 
   .entry {
