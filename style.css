@@ -49,9 +49,25 @@ img {
   margin-bottom: 15px;
 }
 
+figure {
+  margin: 0 0 45px;
+}
+
+figure img:last-of-type {
+  margin-bottom: 0;
+}
+
+figcaption {
+  margin-top: 8px;
+}
+
 .exhibitiontext {
     margin-top: 15px;
-    margin-bottom: 300px; 
+    margin-bottom: 45px;
+}
+
+.project-nav {
+    margin-bottom: 150px;
 }
 
 a:link,
@@ -79,7 +95,8 @@ a:active {
   }
 
   .header-info,
-  .gallery img, 
+  .gallery img,
+  figcaption,
   .exhibitiontext {
     width: 60%;
     max-width: 900px;
