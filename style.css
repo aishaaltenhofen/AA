@@ -1,107 +1,196 @@
-.header-info a.close-link {
-    display: block;
-    margin-bottom: 2em; 
-}
+/* One size of type, one margin (15px), one line (19px).
+   Distances: 15px between images, 8px image to caption, 45px between blocks.
+   Links are underlined. */
 
-.menu ul li:first-child {
-    margin-top: 2em; 
-}
-
-.menu ul li {
-  position: relative;
-  list-style: none;
-  margin-bottom: 2.5em;
-}
-
-html, body {
-  margin: 0;
+* {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  background-color: #fff;
-  font-family: "Times New Roman", Times, serif;
-  font-size: 15px;
-  line-height: 1.4;
-  display: flex;
-  min-height: 100vh;
   padding: 15px;
-  flex-direction: column;
-  box-sizing: border-box;
+  background-color: #fff;
+  color: #000;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 16px;
+  line-height: 19px;
+  -webkit-text-size-adjust: 100%;
 }
 
-footer {
-  padding-bottom: 15px;
+a,
+a em {
+  color: inherit;
 }
 
-/* Project pages: one column, one left edge, one line height.
-   Vertical grid: 15px between images, 8px from image to caption text,
-   45px between blocks. Captions subtract 2px for the space above and
-   below their letters, so the visible distances are 8px and 45px. */
-.header-info,
-.gallery,
-.exhibitiontext,
-.project-nav {
-  width: 100%;
-  margin: 0 0 45px;
+a {
+  text-decoration: none;
 }
 
-.gallery {
-  margin-bottom: 0;
+.index a em,
+.index a.text,
+.header-info a:not(.close-link),
+.project-nav a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover,
+a:focus-visible {
+  color: grey;
 }
 
 img {
-  width: 100%;
   display: block;
+  width: 100%;
   height: auto;
-  margin: 0 0 15px;
+}
+
+/* Homepage */
+
+.index p {
+  margin: 0 0 19px;
+}
+
+.index h2 {
+  margin: 0 0 19px;
+  font-size: inherit;
+  font-weight: bold;
+}
+
+.index h2:not(:first-child) {
+  margin-top: 45px;
+}
+
+.about {
+  margin-bottom: 45px;
+}
+
+.about h1 {
+  margin: 0;
+  font-size: inherit;
+  font-weight: normal;
+}
+
+.entry {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.entry img {
+  order: 2;
+  flex: none;
+  width: 96px;
+  height: 76px;
+  object-fit: contain;
+  object-position: right top;
+}
+
+.writing {
+  margin-top: 45px;
+}
+
+/* Project pages */
+
+.close-link {
+  display: block;
+  margin-bottom: 19px;
+}
+
+.header-info {
+  margin-bottom: 20px;
 }
 
 figure {
   margin: 0 0 15px;
 }
 
-figure img:last-of-type {
-  margin-bottom: 0;
+figure img + img {
+  margin-top: 15px;
 }
 
 figcaption {
-  margin: 6px 0 43px;
+  padding: 7px 0 29px;
 }
 
-.gallery figure:last-child {
-  margin-bottom: 43px;
+.exhibitiontext {
+  margin: 0 0 45px;
 }
 
-a:link,
-a:visited {
-  text-decoration: none;
-  color: black; 
+figure:not(:has(figcaption)) + .exhibitiontext {
+  margin-top: -5px;
 }
 
-a:hover,
-a:active {
-  text-decoration: none;
-  color: grey; 
+.project-nav {
+  margin: 45px 0 30px;
 }
 
-.menu ul {
-  list-style-type: none;
-  padding: 0;
-  margin-top: 15px;
-  margin-bottom: 15px;
+figure:last-child:has(figcaption) {
+  margin-bottom: 0;
 }
 
 @media screen and (min-width: 769px) {
-  body {
-    padding-left: 100px; 
+  .index {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 15px;
   }
 
-  .header-info,
-  .gallery,
+  .about {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+  }
+
+  .writing {
+    margin-top: 0;
+  }
+
+  .main-content .gallery {
+    display: grid;
+    grid-template-columns: min(60%, 900px) minmax(0, 560px);
+    column-gap: 30px;
+    align-items: start;
+  }
+
+  figure {
+    grid-column: 1;
+  }
+
   .exhibitiontext,
-  .project-nav {
-    width: 60%;
-    max-width: 900px;
+  figure:not(:has(figcaption)) + .exhibitiontext {
+    grid-column: 2;
+    grid-row: 1 / span 40;
+    margin: -4px 0 0;
+  }
+}
+
+/* With a mouse, one image rests in the lower right corner and follows the
+   title under the pointer. Without one, each image stays beside its title. */
+@media screen and (min-width: 769px) and (hover: hover) {
+  .entry {
+    display: block;
+  }
+
+  .entry img {
+    position: fixed;
+    right: 15px;
+    bottom: 15px;
+    width: calc(25% - 19px);
+    height: 40vh;
+    object-position: right bottom;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .entry.current img,
+  .entry:hover img,
+  .entry:focus-visible img {
+    visibility: visible;
+  }
+
+  .index:has(.entry:hover, .entry:focus-visible) .entry.current:not(:hover, :focus-visible) img {
+    visibility: hidden;
   }
 }
