@@ -14,7 +14,6 @@
 }
 
 html, body {
-  height: 100%;
   margin: 0;
 }
 
@@ -35,21 +34,29 @@ footer {
   padding-bottom: 15px;
 }
 
+/* Project pages: one column, one left edge, one line height.
+   Vertical grid: 15px between images, 8px from image to caption text,
+   45px between blocks. Captions subtract 2px for the space above and
+   below their letters, so the visible distances are 8px and 45px. */
+.header-info,
+.gallery,
+.exhibitiontext,
+.project-nav {
+  width: 100%;
+  margin: 0 0 45px;
+}
+
+.gallery {
+  margin-bottom: 0;
+}
+
 img {
   width: 100%;
   display: block;
   height: auto;
-  margin-bottom: 15px;
+  margin: 0 0 15px;
 }
 
-.header-info,
-.gallery,
-.exhibitiontext {
-  width: 100%;
-  margin-bottom: 15px;
-}
-
-/* Rhythm: 15px between images, 8px image to caption, 45px after a caption */
 figure {
   margin: 0 0 15px;
 }
@@ -59,18 +66,11 @@ figure img:last-of-type {
 }
 
 figcaption {
-  margin-top: 8px;
-  margin-bottom: 45px;
-  line-height: 1.154;
+  margin: 6px 0 43px;
 }
 
-.exhibitiontext {
-    margin-top: 15px;
-    margin-bottom: 45px;
-}
-
-.project-nav {
-    margin-bottom: 150px;
+.gallery figure:last-child {
+  margin-bottom: 43px;
 }
 
 a:link,
@@ -98,9 +98,9 @@ a:active {
   }
 
   .header-info,
-  .gallery img,
-  figcaption,
-  .exhibitiontext {
+  .gallery,
+  .exhibitiontext,
+  .project-nav {
     width: 60%;
     max-width: 900px;
   }
