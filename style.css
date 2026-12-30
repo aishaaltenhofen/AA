@@ -149,9 +149,8 @@ figure:last-child:has(figcaption) {
 }
 
 /* On wider screens the homepage uses the full width: a narrow column for the
-   name, then five equal ones. The image fills the space under Forthcoming and
-   Current, level with the third line of exhibitions, and follows the title
-   under the pointer. */
+   name, then five equal ones. One small image rests in the lower right corner,
+   as wide as the last column, and follows the title under the pointer. */
 @media screen and (min-width: 1200px) {
   .index {
     display: grid;
@@ -184,11 +183,11 @@ figure:last-child:has(figcaption) {
 
   .entry img {
     position: fixed;
-    top: 248px;
-    left: 150px;
-    width: calc(40% - 75px);
-    height: calc(100vh - 263px);
-    object-position: left top;
+    right: 15px;
+    bottom: 15px;
+    width: calc(20% - 45px);
+    height: 40vh;
+    object-position: right bottom;
     visibility: hidden;
     pointer-events: none;
   }
